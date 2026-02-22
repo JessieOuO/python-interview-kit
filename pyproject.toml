@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "python-interview-kit"
 version = "0.1.0"
-description = "Algorithm practice and data structures for SDET/SWE interview preparation"
+description = "Algorithm practice and data structures for interview preparation"
 requires-python = ">=3.14"
 dependencies = []
 
@@ -18,7 +18,4 @@ test = [
 addopts = "-q"
 testpaths = ["tests"]
 pythonpath = ["src"]
-markers = [
-  "slow: Slow tests (deselect with '-m \"not slow\"')",
-  "integration: Integration tests"
-]
+markers = []
