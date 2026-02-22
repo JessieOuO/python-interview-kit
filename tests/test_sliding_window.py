@@ -1,5 +1,4 @@
-# 3. Longest Substring Without Repeating Characters
-# https://leetcode.com/problems/longest-substring-without-repeating-characters/description/
+# 使用滑動視窗找長度k的最大子陣列和
 
 import pytest
 from sliding_window import max_subarray_sum
