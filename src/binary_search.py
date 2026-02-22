@@ -1,3 +1,6 @@
+# 704. Binary Search
+# https://leetcode.com/problems/binary-search/description/
+
 def binary_search(nums: list[int], target: int) -> int:
     left, right = 0, len(nums) - 1
     while left <= right:

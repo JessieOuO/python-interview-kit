@@ -1,7 +1,14 @@
-from two_pointers import two_sum
+import pytest
+from two_pointers import two_pointer
 
-def test_two_sum_basic():
-    assert two_sum([1,2,3,4,6], 7) == [0,4]
+test_cases = [
+    ([2,7,11,15], 9, [0,1]),
+    ([3,2,4], 6, [1,2]),
+    ([3,3], 6, [0,1]),
+    ([1,2,3,4,6], 7, [0,4]),
+    ([1,2,3], 100, None)
+]
 
-def test_two_sum_none():
-    assert two_sum([1,2,3], 100) is None
+@pytest.mark.parametrize("nums, target, expected", test_cases)
+def test_two_sum(nums, target, expected):
+    assert two_pointer(nums, target) == expected

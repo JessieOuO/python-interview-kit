@@ -1,10 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "python-interview-kit"
 version = "0.1.0"
+description = "Algorithm practice and data structures for SDET/SWE interview preparation"
 requires-python = ">=3.14"
 dependencies = []
+
+[project.optional-dependencies]
+test = [
+  "pytest==9.0.2"
+]
 
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+  "slow: Slow tests (deselect with '-m \"not slow\"')",
+  "integration: Integration tests"
+]
