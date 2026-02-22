@@ -9,8 +9,8 @@
 ├── src/
 │   ├── two_pointers.py      # 雙指標（Two Sum）
 │   ├── sliding_window.py    # 滑動視窗（Max Subarray Sum）
-│   ├── dfs_bfs.py          # DFS/BFS（Number of Islands）
-│   └── binary_search.py    # 二分搜尋（Binary Search）
+│   ├── dfs_bfs.py           # DFS/BFS（Number of Islands）
+│   └── binary_search.py     # 二分搜尋（Binary Search）
 └── tests/
     ├── test_two_pointers.py
     ├── test_sliding_window.py
@@ -33,6 +33,9 @@ pytest
 
 # 4. 執行特定測試
 pytest tests/test_two_pointers.py -v
+pytest tests/test_binary_search.py -v
+pytest tests/test_dfs_bfs.py -v
+pytest tests/test_sliding_window.py -v
 
 # 5. 執行測試並顯示詳細輸出
 pytest -v
@@ -40,22 +43,53 @@ pytest -v
 
 ## 演算法主題
 
-### 1. Two Pointers（雙指標）
+| 演算法 | 時間複雜度 | 空間複雜度 | 適用場景 |
+|--------|-----------|-----------|----------|
+| Two Sum (Hash Map) | O(n) | O(n) | 未排序陣列找配對 |
+| Two Sum (Two Pointers) | O(n) | O(1) | 已排序陣列找配對 |
+| Sliding Window | O(n) | O(1) | 子陣列/子字串問題 |
+| DFS/BFS | O(V+E) | O(V) | 圖/樹遍歷、連通性 |
+| Binary Search | O(log n) | O(1) | 有序陣列查找 |
+
+### 1. Two Sum（兩數之和）
+
+#### 解法一：Hash Map（適用於未排序陣列）
+**應用場景**：一般陣列查找配對
+**時間複雜度**：O(n)
+**空間複雜度**：O(n)
+
+```python
+from two_pointers import two_pointer
+
+# 在未排序陣列中找到兩數之和等於 target
+result = two_pointer([3, 2, 4], 6)  # [1, 2]  (2+4=6)
+result = two_pointer([2, 7, 11, 15], 9)  # [0, 1]  (2+7=9)
+```
+
+**LeetCode 題目**：
+- Two Sum (LeetCode 1)
+
+#### 解法二：Two Pointers（僅適用於已排序陣列）
 **應用場景**：有序陣列、回文判斷、區間問題
 **時間複雜度**：O(n)
 **空間複雜度**：O(1)
 
 ```python
-from two_pointers import two_sum
+from two_pointers import two_pointer_sorted
 
-# 在有序陣列中找到兩數之和等於 target
-result = two_sum([1, 2, 3, 4, 6], 7)  # [0, 4]
+# 在已排序陣列中找到兩數之和等於 target（節省空間）
+result = two_pointer_sorted([1, 2, 3, 4, 6], 7)  # [0, 4]  (1+6=7)
 ```
 
-**常見題目**：
-- Two Sum II (LeetCode 167)
+**LeetCode 題目**：
+- Two Sum II - Input Array Is Sorted (LeetCode 167)
 - Container With Most Water (LeetCode 11)
 - Valid Palindrome (LeetCode 125)
+
+**面試重點**：
+- Hash Map：通用但需額外空間
+- Two Pointers：需已排序但空間優化（O(1)）
+- 面試時可先問：「陣列是否已排序？」來選擇最佳解法
 
 ### 2. Sliding Window（滑動視窗）
 **應用場景**：子陣列問題、字串匹配
