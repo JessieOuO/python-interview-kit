@@ -1,6 +1,6 @@
 # Python Interview Kit
 
-常見演算法與資料結構實作，涵蓋 SDET/SWE 技術面試必備主題。
+常見演算法與資料結構實作。
 
 ## 專案結構
 
@@ -147,22 +147,6 @@ index = binary_search([1, 2, 3, 4, 5], 4)  # 3
 - Search in Rotated Sorted Array (LeetCode 33)
 - Find First and Last Position (LeetCode 34)
 
-## 測試驅動開發（TDD）
-
-每個演算法都有對應的測試案例，涵蓋：
-- ✅ 基本功能測試（happy path）
-- ✅ 邊界條件測試（edge cases）
-- ✅ 異常情況測試（error handling）
-
-範例：
-```python
-# tests/test_two_pointers.py
-def test_two_sum_basic():
-    assert two_sum([1,2,3,4,6], 7) == [0,4]
-
-def test_two_sum_none():
-    assert two_sum([1,2,3], 100) is None  # 找不到時回傳 None
-```
 
 ## 面試技巧
 
@@ -186,13 +170,18 @@ def test_two_sum_none():
 - 提出其他解法
 - 詢問 follow-up questions
 
-## 延伸學習
+[//]: # (## 延伸學習)
 
-- **動態規劃**：Climbing Stairs, Coin Change, Longest Increasing Subsequence
-- **回溯法**：Permutations, Subsets, N-Queens
-- **貪心演算法**：Jump Game, Meeting Rooms, Gas Station
-- **堆積/優先佇列**：Kth Largest Element, Merge K Sorted Lists
-- **字串演算法**：KMP, Rabin-Karp, Trie
+[//]: # ()
+[//]: # (- **動態規劃**：Climbing Stairs, Coin Change, Longest Increasing Subsequence)
+
+[//]: # (- **回溯法**：Permutations, Subsets, N-Queens)
+
+[//]: # (- **貪心演算法**：Jump Game, Meeting Rooms, Gas Station)
+
+[//]: # (- **堆積/優先佇列**：Kth Largest Element, Merge K Sorted Lists)
+
+[//]: # (- **字串演算法**：KMP, Rabin-Karp, Trie)
 
 ## 參考資源
 
