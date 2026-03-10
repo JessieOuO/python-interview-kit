@@ -1,6 +1,6 @@
 # Python Interview Kit
 
-常見演算法與資料結構實作。
+Software Engineer 面試可用的專案模板: 常見演算法與資料結構實作。
 
 ## 專案結構
 
